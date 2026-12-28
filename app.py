@@ -19,13 +19,19 @@ DEFAULTS = {"carat": 0.70, "cut": "Ideal", "color": "G", "clarity": "VS2",
 st.set_page_config(page_title="Diamond Price Estimator", page_icon="💎")
 
 
+def find(folder, name):
+    """Use the file inside its folder, or at the top level if it was uploaded without folders."""
+    path = ROOT / folder / name
+    return path if path.exists() else ROOT / name
+
+
 @st.cache_resource
 def load():
     """Load the saved files once and reuse them."""
-    model = keras.models.load_model(ROOT / "model" / "diamond_model.keras")
-    stats = json.loads((ROOT / "model" / "preprocessing.json").read_text())
-    report = json.loads((ROOT / "outputs" / "results.json").read_text())
-    examples = pd.read_csv(ROOT / "outputs" / "demo_examples.csv")
+    model = keras.models.load_model(find("model", "diamond_model.keras"))
+    stats = json.loads((find("model", "preprocessing.json")).read_text())
+    report = json.loads((find("outputs", "results.json")).read_text())
+    examples = pd.read_csv(find("outputs", "demo_examples.csv"))
     return model, stats, report["test_results"]["Neural network"], examples
 
 
