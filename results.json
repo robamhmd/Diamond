@@ -1,0 +1,44 @@
+{
+  "raw_rows": 53940,
+  "missing_values": 0,
+  "duplicates_removed": 146,
+  "impossible_sizes_removed": 22,
+  "clean_rows": 53772,
+  "train_rows": 37640,
+  "val_rows": 8066,
+  "test_rows": 8066,
+  "best_epoch": 120,
+  "best_train_loss": 0.006146074738353491,
+  "best_val_loss": 0.00782043021172285,
+  "final_train_loss": 0.006146074738353491,
+  "final_val_loss": 0.00782043021172285,
+  "final_lr": 9.999999747378752e-06,
+  "parameters": 11649,
+  "test_results": {
+    "Neural network": {
+      "MAE": 270.7211749517172,
+      "MSE": 297417.13443389366,
+      "RMSE": 545.3596377014838,
+      "R2": 0.9809452145298094
+    },
+    "Linear regression": {
+      "MAE": 461.5012851298265,
+      "MSE": 768615.6786696512,
+      "RMSE": 876.7072936103881,
+      "R2": 0.9507566808685987
+    },
+    "Random forest": {
+      "MAE": 269.2174758135067,
+      "MSE": 313017.2364482396,
+      "RMSE": 559.4794334452694,
+      "R2": 0.9799457543011234
+    },
+    "Predict the training mean": {
+      "MAE": 2999.502026849164,
+      "MSE": 15609882.641578214,
+      "RMSE": 3950.9344010725126,
+      "R2": -8.684945566295177e-05
+    }
+  },
+  "median_abs_pct_error": 4.805411415397688
+}
