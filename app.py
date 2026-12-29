@@ -5,10 +5,10 @@ Run:  streamlit run app.py
 import json
 from pathlib import Path
 
-import keras
 import pandas as pd
 import streamlit as st
 
+from inference import forward, load_weights
 from preprocess import ORDINAL, encode, scale, to_dollars
 
 ROOT = Path(__file__).parent
@@ -28,7 +28,7 @@ def find(folder, name):
 @st.cache_resource
 def load():
     """Load the saved files once and reuse them."""
-    model = keras.models.load_model(find("model", "diamond_model.keras"))
+    model = load_weights(find("model", "diamond_model.keras"))
     stats = json.loads((find("model", "preprocessing.json")).read_text())
     report = json.loads((find("outputs", "results.json")).read_text())
     examples = pd.read_csv(find("outputs", "demo_examples.csv"))
@@ -79,7 +79,7 @@ if st.button("Estimate price", type="primary"):
         st.error("All measurements must be greater than zero.")
     else:
         matrix = scale(encode(pd.DataFrame([row])), stats)
-        price = to_dollars(model(matrix, training=False).numpy().ravel(), stats)[0]
+        price = to_dollars(forward(model, matrix).ravel(), stats)[0]
         st.metric("Estimated price (USD)", f"${price:,.0f}")
 
         notes = []
